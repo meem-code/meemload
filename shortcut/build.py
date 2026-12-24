@@ -9,6 +9,7 @@ import sys
 import uuid
 
 ACTIONS = []
+VERSION = "1.2"
 BACKGROUND = "--background" in sys.argv
 # Sites such as TikTok have no separate audio, so audio falls back to the whole video.
 FMT = {"mp4": "b[ext=mp4]/b", "m4a": "ba[ext=m4a]/ba/b[ext=mp4]/b"}
@@ -117,17 +118,25 @@ def build():
     copied = out(add("getclipboard"), "Clipboard")
     add("setvariable", WFVariableName="MeemLoadInput", WFInput=attach(copied))
     add("conditional", GroupingIdentifier=empty, WFControlFlowMode=2)
-    links = out(add("detect.link", WFInput=attach({"Type": "Variable", "VariableName": "MeemLoadInput"})), "URLs")
-    group = condition(links, 101)
-    alert("ميم لود | MeemLoad", "انسخ رابط الفيديو أولًا، ثم شغّل الاختصار.\nCopy a video link first, then run the shortcut.")
+    found = out(add("detect.link", WFInput=attach({"Type": "Variable", "VariableName": "MeemLoadInput"})), "URLs")
+    add("setvariable", WFVariableName="MeemLoadURL", WFInput=attach(found))
+    # No link was shared or copied: ask for one. The answer is used once and not kept.
+    missing = condition(found, 101)
+    typed = out(add("ask", WFAskActionPrompt=f"الصق رابط الفيديو | Paste the video link ({VERSION})", WFInputType="Text"), "Provided Input")
+    pasted = out(add("detect.link", WFInput=attach(typed)), "URLs")
+    add("setvariable", WFVariableName="MeemLoadURL", WFInput=attach(pasted))
+    none = condition(pasted, 101)
+    alert("ميم لود | MeemLoad", "لم أجد رابطًا صحيحًا. انسخ رابط الفيديو وحاول مرة أخرى.\nNo valid link found. Copy the video link and try again.")
     add("exit")
-    add("conditional", GroupingIdentifier=group, WFControlFlowMode=2)
-    first = out(add("getitemfromlist", WFInput=attach(links), WFItemSpecifier="First Item"), "Item from List")
+    add("conditional", GroupingIdentifier=none, WFControlFlowMode=2)
+    add("conditional", GroupingIdentifier=missing, WFControlFlowMode=2)
+    first = out(add("getitemfromlist", WFInput=attach({"Type": "Variable", "VariableName": "MeemLoadURL"}),
+                    WFItemSpecifier="First Item"), "Item from List")
     plain = out(add("gettext", WFTextActionText=text(first)), "Text")
     b64 = add("base64encode", WFInput=attach(plain), WFBase64LineBreakMode="None")
     menu = str(uuid.uuid4()).upper()
     items = {"فيديو | Video": "mp4", "صوت | Audio": "m4a"}
-    add("choosefrommenu", GroupingIdentifier=menu, WFControlFlowMode=0, WFMenuPrompt="ميم لود | MeemLoad", WFMenuItems=list(items))
+    add("choosefrommenu", GroupingIdentifier=menu, WFControlFlowMode=0, WFMenuPrompt=f"ميم لود | MeemLoad {VERSION}", WFMenuItems=list(items))
     for title, ext in items.items():
         add("choosefrommenu", GroupingIdentifier=menu, WFControlFlowMode=1, WFMenuItemTitle=title)
         download(b64, ext)
