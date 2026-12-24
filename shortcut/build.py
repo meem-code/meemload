@@ -57,7 +57,8 @@ def download(b64, ext):
         "python3 -m yt_dlp --no-playlist " + FMT[ext] + " -o " + name + " -a meemload.txt\n"
         "open shortcuts://")])
     add("waittoreturn")
-    got = out(add("AsheKube.app.a-Shell.GetFileIntent", ShowWhenRun=False, fileName=name, errorIfNotFound=False), "File")
+    # copyFile: iOS 27.2 stops the shortcut without it (holzschu/a-shell issue 1138)
+    got = out(add("AsheKube.app.a-Shell.GetFileIntent", ShowWhenRun=False, fileName=name, errorIfNotFound=False, copyFile=True), "File")
     group = condition(got, 100)
     if ext == "mp4":
         add("savetocameraroll", WFInput=attach(got))
