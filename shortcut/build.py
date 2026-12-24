@@ -9,7 +9,7 @@ import sys
 import uuid
 
 ACTIONS = []
-VERSION = "1.3"
+VERSION = "1.4"
 BACKGROUND = "--background" in sys.argv
 # Sites such as TikTok have no separate audio, so audio falls back to the whole video.
 FMT = {"mp4": "b[ext=mp4]/b", "m4a": "ba[ext=m4a]/ba/b[ext=mp4]/b"}
@@ -21,7 +21,7 @@ NOTE = "meemload.txt"
 # shortcut can show it. "progress" is an a-Shell command: iOS can stop background work
 # that reports none.
 PY_START = (
-    "import base64,os,subprocess,yt_dlp;p=os.environ['SHORTCUTS'];"
+    "import base64,datetime,os,shutil,subprocess,yt_dlp;p=os.environ['SHORTCUTS'];"
     "f=os.path.join(p,'{name}');n=os.path.join(p,'{note}');t=os.path.join(p,'{temp}');"
     "[os.remove(x) for x in (f,n,t) if os.path.exists(x)];g=[0];"
     "S=lambda q:(q-g[0]) and (g.__setitem__(0,q),os.system('progress '+str(q*5)+'/100'));"
@@ -33,8 +33,14 @@ PY_START = (
 )
 PY_END = {
     "mp4": "').decode())]);os.path.exists(t) and os.replace(t,f)",
-    "m4a": "').decode())]);os.path.exists(t) and (subprocess.call(['ffmpeg','-y','-loglevel','error','-i',t,'-vn',"
-           "'-c:a','aac','-b:a','192k',f]),os.remove(t));"
+    # Photos takes no audio, so audio goes straight to a folder that the Files app shows.
+    # f appears last: the shortcut reports success only once the copy is in that folder.
+    "m4a": "').decode())]);c=f+'.tmp.m4a';"
+           "os.path.exists(t) and (subprocess.call(['ffmpeg','-y','-loglevel','error','-i',t,'-vn',"
+           "'-c:a','aac','-b:a','192k',c]),os.remove(t));"
+           "d=os.path.join(os.path.expanduser('~'),'Documents','MeemLoad');"
+           "os.path.exists(c) and (os.makedirs(d,exist_ok=True),"
+           "shutil.copy(c,os.path.join(d,'MeemLoad '+str(datetime.datetime.now())[:19].replace(':','-')+'.m4a')),os.replace(c,f));"
            "os.path.exists(f) or os.path.exists(n) or open(n,'w').write('ffmpeg: no audio')",
 }
 
@@ -108,8 +114,7 @@ def download(b64, ext):
         add("savetocameraroll", WFInput=attach(got))
         done = "تم حفظ الفيديو في الصور | Saved to Photos"
     else:
-        add("documentpicker.save", WFInput=attach(got), WFAskWhereToSave=True)
-        done = "تم حفظ الصوت | Audio saved"
+        done = "تم حفظ الصوت: الملفات ← a-Shell ← MeemLoad\nAudio saved: Files, a-Shell, MeemLoad"
     add("notification", WFNotificationActionTitle="MeemLoad", WFNotificationActionBody=done)
     add("conditional", GroupingIdentifier=group, WFControlFlowMode=1)
     reason = as_text(get_file(NOTE))
