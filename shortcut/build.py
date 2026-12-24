@@ -109,7 +109,15 @@ def download(b64, ext):
 
 
 def build():
-    links = out(add("detect.link", WFInput=attach({"Type": "ExtensionInput"})), "URLs")
+    # Read the input inside a Text action. As the direct input of "Get URLs", it could reach
+    # the phone as an empty box, and a link typed there was then used for every download.
+    shared = out(add("gettext", WFTextActionText=text({"Type": "ExtensionInput"})), "Text")
+    add("setvariable", WFVariableName="MeemLoadInput", WFInput=attach(shared))
+    empty = condition(shared, 101)
+    copied = out(add("getclipboard"), "Clipboard")
+    add("setvariable", WFVariableName="MeemLoadInput", WFInput=attach(copied))
+    add("conditional", GroupingIdentifier=empty, WFControlFlowMode=2)
+    links = out(add("detect.link", WFInput=attach({"Type": "Variable", "VariableName": "MeemLoadInput"})), "URLs")
     group = condition(links, 101)
     alert("ميم لود | MeemLoad", "انسخ رابط الفيديو أولًا، ثم شغّل الاختصار.\nCopy a video link first, then run the shortcut.")
     add("exit")
@@ -132,7 +140,7 @@ def build():
         "WFWorkflowMinimumClientVersionString": "900",
         "WFWorkflowIcon": {"WFWorkflowIconStartColor": 463140863, "WFWorkflowIconGlyphNumber": 59511},
         "WFWorkflowTypes": ["ActionExtension"],
-        "WFWorkflowInputContentItemClasses": ["WFURLContentItem", "WFStringContentItem", "WFSafariWebPageContentItem"],
+        "WFWorkflowInputContentItemClasses": ["WFURLContentItem", "WFStringContentItem"],
         "WFWorkflowOutputContentItemClasses": [],
         "WFWorkflowHasShortcutInputVariables": True,
         "WFWorkflowNoInputBehavior": {"Name": "WFWorkflowNoInputBehaviorGetClipboard", "Parameters": {}},
