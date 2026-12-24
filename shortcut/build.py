@@ -1,25 +1,41 @@
 #!/usr/bin/env python3
-"""Build the unsigned MeemLoad shortcut. Usage: python3 build.py OUTPUT"""
+"""Build an unsigned MeemLoad shortcut.
+
+python3 build.py OUTPUT               iOS 15 to 26: a-Shell opens while it downloads
+python3 build.py OUTPUT --background  iOS 27 and later: a-Shell stays out of sight
+"""
 import plistlib
 import sys
 import uuid
 
 ACTIONS = []
-FMT = {"mp4": "b[ext=mp4]/b", "m4a": "ba[ext=m4a]"}
+BACKGROUND = "--background" in sys.argv
+# Sites such as TikTok have no separate audio, so audio falls back to the whole video.
+FMT = {"mp4": "b[ext=mp4]/b", "m4a": "ba[ext=m4a]/ba/b[ext=mp4]/b"}
 NOTE = "meemload.txt"
 
-# One line of Python, because a-Shell runs each line as its own command. It uses the
-# full path of the Shortcuts folder, the only place where "Get File" looks, and leaves
-# the last error in NOTE so that the shortcut can show it.
+# One line of Python, because a-Shell runs each line as its own command. It avoids the
+# characters that a shell could act on. It uses the full path of the Shortcuts folder,
+# the only place where "Get File" looks, and leaves the last error in NOTE so that the
+# shortcut can show it. "progress" is an a-Shell command: iOS can stop background work
+# that reports none.
 PY_START = (
-    "import base64,os,yt_dlp;p=os.environ['SHORTCUTS'];f=os.path.join(p,'{name}');n=os.path.join(p,'{note}');"
-    "[os.remove(x) for x in (f,n) if os.path.exists(x)];"
+    "import base64,os,subprocess,yt_dlp;p=os.environ['SHORTCUTS'];"
+    "f=os.path.join(p,'{name}');n=os.path.join(p,'{note}');t=os.path.join(p,'{temp}');"
+    "[os.remove(x) for x in (f,n,t) if os.path.exists(x)];g=[0];"
+    "S=lambda q:(q-g[0]) and (g.__setitem__(0,q),os.system('progress '+str(q*5)+'/100'));"
+    "H=lambda d:S(int(18*(d.get('downloaded_bytes') or 0)/(d.get('total_bytes') or d.get('total_bytes_estimate') or 1e12)));"
     "L=type('L',(),dict(debug=lambda s,m:print(m),warning=lambda s,m:print(m),"
     "error=lambda s,m:(print(m),open(n,'w').write(m))))();"
-    "yt_dlp.YoutubeDL(dict(format='{fmt}',outtmpl=dict(default=f.replace(chr(37),chr(37)+chr(37))),noplaylist=True,"
-    "ignoreerrors=True,overwrites=True,noprogress=True,color='never',logger=L)).download([base64.b64decode('"
+    "yt_dlp.YoutubeDL(dict(format='{fmt}',outtmpl=dict(default=t.replace(chr(37),chr(37)+chr(37))),noplaylist=True,"
+    "ignoreerrors=True,overwrites=True,noprogress=True,color='never',logger=L,progress_hooks=[H])).download([base64.b64decode('"
 )
-PY_END = "').decode()])"
+PY_END = {
+    "mp4": "').decode()]);os.path.exists(t) and os.replace(t,f)",
+    "m4a": "').decode()]);os.path.exists(t) and (subprocess.call(['ffmpeg','-y','-loglevel','error','-i',t,'-vn',"
+           "'-c:a','aac','-b:a','192k',f]),os.remove(t));"
+           "os.path.exists(f) or os.path.exists(n) or open(n,'w').write('ffmpeg: no audio')",
+}
 
 
 def add(name, **params):
@@ -65,11 +81,17 @@ def get_file(name):
 
 def download(b64, ext):
     name = "meemload." + ext
-    add("AsheKube.app.a-Shell.ExecuteCommandIntent", ShowWhenRun=False, keepGoing=True, openWindow="open", command=[text(
+    command = [
         "python3 -m pip install --upgrade --no-deps yt-dlp\n"
-        "python3 -c \"" + PY_START.format(name=name, note=NOTE, fmt=FMT[ext]), out(b64, "Base64 Encoded"), PY_END + "\"\n"
-        "open shortcuts://")])
-    add("waittoreturn")
+        "python3 -c \"" + PY_START.format(name=name, note=NOTE, temp="meemload.part.mp4", fmt=FMT[ext]), out(b64, "Base64 Encoded"), PY_END[ext] + "\""]
+    if BACKGROUND:
+        add("AsheKube.app.a-Shell.ExecuteLongCommandIntent", ShowWhenRun=False, keepGoing=True, command=text(*command),
+            AppIntentDescriptor={"TeamIdentifier": "VG8Z23C8YL", "BundleIdentifier": "AsheKube.app.a-Shell",
+                                 "Name": "a-Shell", "AppIntentIdentifier": "ExecuteLongCommandIntent"})
+    else:
+        add("AsheKube.app.a-Shell.ExecuteCommandIntent", ShowWhenRun=False, keepGoing=True, openWindow="open",
+            command=[text(*command, "\nopen shortcuts://")])
+        add("waittoreturn")
     # copyFile: iOS 27.2 stops the shortcut without it (holzschu/a-shell issue 1138)
     got = get_file(name)
     group = condition(got, 100)
