@@ -41,7 +41,7 @@ h1 b{font-weight:700}h1 span{display:block;font-size:22px;font-weight:500}
 <header class="top"><div class="in">
 <div class="bar"><small data-t="proto">نسخة تجريبية</small><div class="acts"><button type="button" id="lang" lang="en">English</button><button id="rights" aria-label="حقوق النشر والتواصل" aria-haspopup="dialog">©</button></div></div>
 <div class="brand"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#11163a"/><g fill="none" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"><circle cx="318" cy="164" r="61" stroke="#fff"/><path d="M318 225h-56q-42 0-42 42v20" stroke="#fff"/><path d="M220 290v82M158 316l62 62 62-62" stroke="#ff8fc0"/><path d="M142 440h228" stroke="#ff8fc0" stroke-width="40"/></g></svg><h1><b data-t="name">ميم لود</b> <span id="alt" lang="en">MeemLoad</span></h1></div>
-<p data-t="tag">احفظ الفيديو في الاستوديو من زر المشاركة.</p>
+<p data-t="tag">انسخ الرابط، واحفظ الفيديو أو الصوت على هاتفك.</p>
 </div></header>
 
 <style>
@@ -75,6 +75,8 @@ h2{font-size:23px;line-height:1.3;margin:0 0 6px}
 .st h3{font-size:18px;line-height:1.4;margin:0}
 .st .btn{grid-column:1/-1;margin-top:12px;background:var(--blue);color:#fff;min-height:54px}
 .st .add{background:var(--pink);color:#11163a}
+.add span{text-align:center;line-height:1.4}.add b,.add small{display:block}.add small{font-size:14px;font-weight:500}
+.st .fit{outline:4px solid var(--blue);outline-offset:2px}.st .ver{grid-column:1/-1;margin-top:10px;font-size:15px}
 #safari{background:var(--pink);color:#11163a;border-radius:14px;padding:12px 16px;margin:0 0 16px;font-weight:500}
 </style>
 <section class="card" aria-labelledby="ih">
@@ -83,21 +85,23 @@ h2{font-size:23px;line-height:1.3;margin:0 0 6px}
 <p data-t="ip">للآيفون، مجانًا وبدون حساب.</p>
 <ol class="st">
 <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="13" fill="#11163a"/><path d="M18 22l11 10-11 10M33 43h14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<h3 data-t="s1">1. ثبّت a-Shell</h3><p data-t="s1p">تطبيق مجاني يعمل في الخلفية. ثبّته، ثم افتحه مرة واحدة وأغلقه.</p>
+<h3 data-t="s1">1. ثبّت a-Shell</h3><p data-t="s1p">تطبيق مجاني ينفّذ التحميل. ثبّته، ثم افتحه مرة واحدة وأغلقه.</p>
 <a class="btn" href="https://apps.apple.com/app/id1473805438" data-t="s1b">تثبيت a-Shell</a></li>
 <li><svg  aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#2338e0"/><g fill="none" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"><circle cx="318" cy="164" r="61" stroke="#fff"/><path d="M318 225h-56q-42 0-42 42v20" stroke="#fff"/><path d="M220 290v82M158 316l62 62 62-62" stroke="#ff8fc0"/><path d="M142 440h228" stroke="#ff8fc0" stroke-width="40"/></g></svg>
-<h3 data-t="s2">2. أضف ميم لود</h3><p data-t="s2p">اضغط الزر ثم «تنزيل». افتح الملف من زر التنزيلات في Safari، ثم اضغط «إضافة الاختصار».</p>
-<a class="btn add" id="add" href="MeemLoad.shortcut" data-t="s2b">إضافة ميم لود</a></li>
+<h3 data-t="s2">2. أضف ميم لود</h3><p data-t="s2p">اختر إصدار هاتفك، ثم «تنزيل». افتح الملف من زر التنزيلات في Safari، ثم اضغط «إضافة الاختصار».</p>
+<a class="btn add" id="new" href="ios27/MeemLoad.shortcut"><span><b data-t="v27">iOS 27 أو أحدث</b><small data-t="v27p">يعمل في الخلفية</small></span></a>
+<a class="btn add" id="old" href="MeemLoad.shortcut"><span><b data-t="v26">أقدم من iOS 27</b><small data-t="v26p">يظهر a-Shell لحظات ثم يعود</small></span></a>
+<p class="ver" data-t="ver">لمعرفة إصدارك: الإعدادات، ثم عام، ثم حول.</p></li>
 </ol></section>
 <section class="card" aria-labelledby="uh">
-<h2 id="uh" data-t="uh">احفظ الفيديو في 3 لمسات</h2>
+<h2 id="uh" data-t="uh">احفظ الفيديو أو الصوت</h2>
 <ol class="st">
-<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="3" width="36" height="58" rx="8" fill="#11163a"/><rect x="18" y="9" width="28" height="46" rx="3" fill="#fff"/><path d="M22 32v11h20V32M32 38V18M25 24l7-7 7 7" fill="none" stroke="#2338e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<h3 data-t="u1">1. اضغط مشاركة</h3><p data-t="u1p">افتح الفيديو في تطبيقه، ثم اضغط زر المشاركة.</p></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="3" width="36" height="58" rx="8" fill="#11163a"/><rect x="18" y="9" width="28" height="46" rx="3" fill="#fff"/><g transform="rotate(-45 32 32)" fill="none" stroke="#2338e0" stroke-width="4" stroke-linecap="round"><path d="M29 26h-6a6 6 0 0 0 0 12h6M35 26h6a6 6 0 0 1 0 12h-6M27 32h10"/></g></svg>
+<h3 data-t="u1">1. انسخ رابط الفيديو</h3><p data-t="u1p">في TikTok مثلًا: مشاركة، ثم «نسخ الرابط».</p></li>
 <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="3" width="36" height="58" rx="8" fill="#11163a"/><rect x="18" y="9" width="28" height="46" rx="3" fill="#fff"/><rect x="6" y="24" width="52" height="19" rx="7" fill="#ff8fc0"/><circle cx="16" cy="33.500" r="5.500" fill="#2338e0"/><path d="M27 33.500h23" stroke="#11163a" stroke-width="4" stroke-linecap="round"/></svg>
-<h3 data-t="u2">2. اختر MeemLoad</h3><p data-t="u2p">إن لم يظهر، فاضغط «المزيد» أو «خيارات» في قائمة المشاركة.</p></li>
+<h3 data-t="u2">2. شغّل MeemLoad</h3><p data-t="u2p">من مركز التحكم أو من تطبيق «الاختصارات».</p></li>
 <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="3" width="36" height="58" rx="8" fill="#11163a"/><rect x="18" y="9" width="28" height="46" rx="3" fill="#fff"/><rect x="21" y="16" width="22" height="24" rx="4" fill="#ff8fc0"/><path d="M21 37l7-9 6 6 4-4 5 6v1q0 3-3 3H24q-3 0-3-3z" fill="#2338e0"/><circle cx="46" cy="46" r="10" fill="#0b6b3a"/><path d="M41.500 46l3.500 3.500 6-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<h3 data-t="u3">3. اختر فيديو</h3><p data-t="u3p">يُفتح a-Shell لحظات، ثم يُحفظ الفيديو في الاستوديو.</p></li>
+<h3 data-t="u3">3. اختر فيديو أو صوت</h3><p data-t="u3p">يُحفظ الفيديو في الاستوديو، والصوت في الملفات.</p></li>
 </ol></section>
 <style>
 .qa{margin:30px 0 24px}
@@ -108,11 +112,14 @@ h2{font-size:23px;line-height:1.3;margin:0 0 6px}
 .note{border-top:2px solid var(--soft);padding:18px 0 34px;margin:24px 0 0;font-size:15px}
 </style>
 <section class="qa"><h2 data-t="qh">أسئلة شائعة</h2>
-<details><summary data-t="q1">لا أجد MeemLoad في قائمة المشاركة</summary><p data-t="q1a">انسخ رابط الفيديو، ثم افتح تطبيق «الاختصارات» وشغّل MeemLoad.</p></details>
-<details><summary data-t="q2">أول مرة تأخرت، هل هذا طبيعي؟</summary><p data-t="q2a">نعم. يجهّز ميم لود نفسه في أول تشغيل. وافق على الأذونات التي تظهر، ومنها الوصول إلى الصور.</p></details>
-<details><summary data-t="q3">ما المواقع التي يعمل معها؟</summary><p data-t="q3a">جرّبناه مع TikTok. قد يعمل مع مواقع أخرى، لكن المنشورات الخاصة غير مدعومة.</p></details>
-<details><summary data-t="q4">هل يحفظ الصوت فقط؟</summary><p data-t="q4a">اختر «صوت» ليُحفظ في الملفات. لا يعمل هذا الخيار مع كل المواقع بعد.</p></details>
-<details><summary data-t="q5">ظهرت رسالة «لم يكتمل التحميل»</summary><p data-t="q5a">اقرأ السبب في الرسالة، ثم جرّب فيديو عامًا وقصيرًا. قد تفشل الملفات الكبيرة على بعض إصدارات iOS.</p></details>
+<details><summary data-t="q1">كيف أضيف الزر إلى مركز التحكم؟</summary><p data-t="q1a">افتح مركز التحكم واضغط + في الأعلى، ثم «إضافة عنصر تحكم». اختر «اختصار»، ثم MeemLoad. تحتاج هذه الميزة إلى iOS 18 أو أحدث.</p></details>
+<details><summary data-t="q2">هل أستطيع استخدامه من زر المشاركة؟</summary><p data-t="q2a">نعم. في قائمة المشاركة، مرّر التطبيقات إلى آخرها واضغط «المزيد»، ثم اختر MeemLoad. إن لم يظهر، فانسخ الرابط.</p></details>
+<details><summary data-t="q3">أول مرة تأخرت، هل هذا طبيعي؟</summary><p data-t="q3a">نعم. يجهّز ميم لود نفسه في أول تشغيل. وافق على الأذونات التي تظهر، ومنها الوصول إلى الصور.</p></details>
+<details><summary data-t="q4">أين أجد الصوت؟</summary><p data-t="q4a">في تطبيق الملفات: تصفح، ثم على الـ iPhone، ثم a-Shell، ثم مجلد MeemLoad.</p></details>
+<details><summary data-t="q5">ما المواقع التي يعمل معها؟</summary><p data-t="q5a">جرّبنا الفيديو والصوت مع TikTok. قد يعمل مع مواقع أخرى، لكن المنشورات الخاصة غير مدعومة.</p></details>
+<details><summary data-t="q6">هل أستطيع إخفاء a-Shell؟</summary><p data-t="q6a">نعم. اضغط مطولًا على أيقونته، ثم «إزالة التطبيق»، ثم «إزالة من الشاشة الرئيسية». لا تختر «حذف التطبيق»، لأن ميم لود يحتاج إليه.</p></details>
+<details><summary data-t="q7">ظهرت رسالة «لم يكتمل التحميل»</summary><p data-t="q7a">اقرأ السبب في الرسالة، ثم جرّب فيديو عامًا وقصيرًا. قد تفشل الملفات الكبيرة على بعض إصدارات iOS.</p></details>
+<details><summary data-t="q8">عندي نسخة سابقة، ماذا أفعل؟</summary><p data-t="q8a">احذفها من تطبيق «الاختصارات»، ثم أضف النسخة الجديدة من هذه الصفحة. الإصدار الحالي 1.4.</p></details>
 <a class="btn" id="help" data-t="help">واجهت مشكلة؟ راسلني على واتساب</a>
 </section>
 <p class="note" data-t="note">حمّل فقط ما تملكه أو لديك إذن بحفظه. يبقى المحتوى ملكًا لأصحابه.</p>
@@ -147,39 +154,49 @@ const $=i=>document.getElementById(i);
 const EN={
  "proto": "Beta",
  "name": "MeemLoad",
- "tag": "Save videos to Photos, right from the share button.",
+ "tag": "Copy a link and save the video or audio on your phone.",
  "saf": "Open this page in Safari to add MeemLoad. Tap the browser menu, then Open in Safari.",
  "ih": "Set it up once",
  "ip": "For iPhone, free, with no account.",
  "s1": "1. Install a-Shell",
- "s1p": "A free app that does the work in the background. Install it, then open it once and close it.",
  "s1b": "Install a-Shell",
- "s2": "2. Add MeemLoad",
- "s2p": "Tap the button, then Download. Open the file from Safari’s downloads button, then tap Add Shortcut.",
- "s2b": "Add MeemLoad",
- "uh": "Save a video in 3 taps",
- "u1": "1. Tap Share",
- "u1p": "Open the video in its app, then tap the share button.",
- "u2": "2. Choose MeemLoad",
- "u2p": "If you don’t see it, tap More or Options in the share menu.",
- "u3": "3. Choose Video",
- "u3p": "a-Shell opens for a moment, then the video is saved to Photos.",
  "qh": "Common questions",
- "q1": "MeemLoad isn’t in my share menu",
- "q1a": "Copy the video link, then open the Shortcuts app and run MeemLoad.",
- "q2": "The first time was slow. Is that normal?",
- "q2a": "Yes. MeemLoad sets itself up on the first run. Allow the permissions it asks for, including access to Photos.",
- "q3": "Which sites does it work with?",
- "q3a": "We have tested it with TikTok. Other sites may work, but private posts are not supported.",
- "q4": "Can it save audio only?",
- "q4a": "Choose Audio to save it to Files. This option doesn’t work with every site yet.",
- "q5": "I got “The download did not finish”",
- "q5a": "Read the reason in the message, then try a short public video. Large files can fail on some iOS versions.",
  "help": "Having trouble? Message me on WhatsApp",
  "note": "Only download what you own or have permission to save. Content remains the property of its owners.",
  "rp": "Open source under the MIT License. For programming services, contact me:",
  "x": "Close",
- "src": "Code on GitHub"
+ "src": "Code on GitHub",
+ "s1p": "A free app that does the downloading. Install it, then open it once and close it.",
+ "s2": "2. Add MeemLoad",
+ "s2p": "Choose your iOS version, then Download. Open the file from Safari’s downloads button, then tap Add Shortcut.",
+ "v27": "iOS 27 or later",
+ "v27p": "Works in the background",
+ "v26": "Earlier than iOS 27",
+ "v26p": "a-Shell opens for a moment, then returns",
+ "ver": "To check your version: Settings, General, then About.",
+ "uh": "Save a video or its audio",
+ "u1": "1. Copy the video link",
+ "u1p": "In TikTok, for example: Share, then Copy link.",
+ "u2": "2. Run MeemLoad",
+ "u2p": "From Control Center or the Shortcuts app.",
+ "u3": "3. Choose Video or Audio",
+ "u3p": "Video is saved to Photos, and audio to Files.",
+ "q1": "How do I add it to Control Center?",
+ "q1a": "Open Control Center, tap + at the top, then Add a Control. Choose Shortcut, then MeemLoad. This needs iOS 18 or later.",
+ "q2": "Can I use it from the share button?",
+ "q2a": "Yes. In the share menu, scroll to the end of the apps, tap More, then choose MeemLoad. If it isn’t there, copy the link instead.",
+ "q3": "The first time was slow. Is that normal?",
+ "q3a": "Yes. MeemLoad sets itself up on the first run. Allow the permissions it asks for, including access to Photos.",
+ "q4": "Where is my audio?",
+ "q4a": "In the Files app: Browse, On My iPhone, a-Shell, then the MeemLoad folder.",
+ "q5": "Which sites does it work with?",
+ "q5a": "We have tested video and audio with TikTok. Other sites may work, but private posts are not supported.",
+ "q6": "Can I hide a-Shell?",
+ "q6a": "Yes. Press and hold its icon, tap Remove App, then Remove from Home Screen. Don’t choose Delete App, because MeemLoad needs it.",
+ "q7": "I got “The download did not finish”",
+ "q7a": "Read the reason in the message, then try a short public video. Large files can fail on some iOS versions.",
+ "q8": "I have an earlier version. What should I do?",
+ "q8a": "Delete it from the Shortcuts app, then add the new one from this page. The current version is 1.4."
 };
 const SAY={
 ar:{title:'ميم لود | MeemLoad',alt:'MeemLoad',other:'English',rights:'حقوق النشر والتواصل',fb:'صفحة فيسبوك',wa:'واتساب: ',order:'مرحبًا، أريد طلب خدمة برمجة',trouble:'مرحبًا، واجهت مشكلة في ميم لود'},
@@ -203,6 +220,9 @@ $('rights').onclick=()=>$('d').showModal();
 $('x').onclick=()=>$('d').close();
 $('d').onclick=e=>{if(e.target===$('d'))$('d').close()};
 
+// Outline the button that fits this iPhone, when Safari tells us its version.
+const v=/iPhone/.test(navigator.userAgent)&&navigator.userAgent.match(/Version\/(\d+)/);
+if(v)$(+v[1]>=27?'new':'old').classList.add('fit');
 // Browsers inside other apps cannot save the shortcut file.
 $('safari').hidden=!/FBAN|FBAV|Instagram|TikTok|musical_ly|BytedanceWebview|Snapchat|Line\//i.test(navigator.userAgent);
 }
