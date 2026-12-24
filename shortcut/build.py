@@ -9,7 +9,7 @@ import sys
 import uuid
 
 ACTIONS = []
-VERSION = "1.2"
+VERSION = "1.3"
 BACKGROUND = "--background" in sys.argv
 # Sites such as TikTok have no separate audio, so audio falls back to the whole video.
 FMT = {"mp4": "b[ext=mp4]/b", "m4a": "ba[ext=m4a]/ba/b[ext=mp4]/b"}
@@ -29,11 +29,11 @@ PY_START = (
     "L=type('L',(),dict(debug=lambda s,m:print(m),warning=lambda s,m:print(m),"
     "error=lambda s,m:(print(m),open(n,'w').write(m))))();"
     "yt_dlp.YoutubeDL(dict(format='{fmt}',outtmpl=dict(default=t.replace(chr(37),chr(37)+chr(37))),noplaylist=True,"
-    "ignoreerrors=True,overwrites=True,noprogress=True,color='never',logger=L,progress_hooks=[H])).download([base64.b64decode('"
+    "ignoreerrors=True,overwrites=True,noprogress=True,color='never',logger=L,progress_hooks=[H])).download([(lambda s:s[s.index('http'):].split()[0])(base64.b64decode('"
 )
 PY_END = {
-    "mp4": "').decode()]);os.path.exists(t) and os.replace(t,f)",
-    "m4a": "').decode()]);os.path.exists(t) and (subprocess.call(['ffmpeg','-y','-loglevel','error','-i',t,'-vn',"
+    "mp4": "').decode())]);os.path.exists(t) and os.replace(t,f)",
+    "m4a": "').decode())]);os.path.exists(t) and (subprocess.call(['ffmpeg','-y','-loglevel','error','-i',t,'-vn',"
            "'-c:a','aac','-b:a','192k',f]),os.remove(t));"
            "os.path.exists(f) or os.path.exists(n) or open(n,'w').write('ffmpeg: no audio')",
 }
@@ -64,11 +64,19 @@ def text(*parts):
     return {"Value": {"string": s, "attachmentsByRange": ranges}, "WFSerializationType": "WFTextTokenString"}
 
 
-def condition(value, code):
+def condition(value, code, **extra):
     group = str(uuid.uuid4()).upper()
     add("conditional", GroupingIdentifier=group, WFControlFlowMode=0, WFCondition=code,
-        WFInput={"Type": "Variable", "Variable": attach(value)})
+        WFInput={"Type": "Variable", "Variable": attach(value)}, **extra)
     return group
+
+
+def as_text(value):
+    return out(add("gettext", WFTextActionText=text(value)), "Text")
+
+
+def if_no_link(value):
+    return condition(value, 999, WFConditionalActionString="http")  # 999: does not contain
 
 
 def alert(title, message):
@@ -104,35 +112,30 @@ def download(b64, ext):
         done = "تم حفظ الصوت | Audio saved"
     add("notification", WFNotificationActionTitle="MeemLoad", WFNotificationActionBody=done)
     add("conditional", GroupingIdentifier=group, WFControlFlowMode=1)
-    reason = out(add("detect.text", WFInput=attach(get_file(NOTE))), "Text")
+    reason = as_text(get_file(NOTE))
     alert("ميم لود | MeemLoad", text("لم يكتمل التحميل | The download did not finish\n\n", reason))
     add("conditional", GroupingIdentifier=group, WFControlFlowMode=2)
 
 
 def build():
-    # Read the input inside a Text action. As the direct input of "Get URLs", it could reach
-    # the phone as an empty box, and a link typed there was then used for every download.
-    shared = out(add("gettext", WFTextActionText=text({"Type": "ExtensionInput"})), "Text")
+    # Take the first of these that holds a link: what was shared, the clipboard, then what
+    # the user pastes. "Get URLs from Input" is avoided: its input arrives empty on iOS 27.
+    # The Python line picks the link out of the text.
+    var = {"Type": "Variable", "VariableName": "MeemLoadInput"}
+    shared = as_text({"Type": "ExtensionInput"})
     add("setvariable", WFVariableName="MeemLoadInput", WFInput=attach(shared))
-    empty = condition(shared, 101)
-    copied = out(add("getclipboard"), "Clipboard")
-    add("setvariable", WFVariableName="MeemLoadInput", WFInput=attach(copied))
-    add("conditional", GroupingIdentifier=empty, WFControlFlowMode=2)
-    found = out(add("detect.link", WFInput=attach({"Type": "Variable", "VariableName": "MeemLoadInput"})), "URLs")
-    add("setvariable", WFVariableName="MeemLoadURL", WFInput=attach(found))
-    # No link was shared or copied: ask for one. The answer is used once and not kept.
-    missing = condition(found, 101)
+    group = if_no_link(shared)
+    add("setvariable", WFVariableName="MeemLoadInput", WFInput=attach(out(add("getclipboard"), "Clipboard")))
+    add("conditional", GroupingIdentifier=group, WFControlFlowMode=2)
+    group = if_no_link(as_text(var))
     typed = out(add("ask", WFAskActionPrompt=f"الصق رابط الفيديو | Paste the video link ({VERSION})", WFInputType="Text"), "Provided Input")
-    pasted = out(add("detect.link", WFInput=attach(typed)), "URLs")
-    add("setvariable", WFVariableName="MeemLoadURL", WFInput=attach(pasted))
-    none = condition(pasted, 101)
+    add("setvariable", WFVariableName="MeemLoadInput", WFInput=attach(typed))
+    add("conditional", GroupingIdentifier=group, WFControlFlowMode=2)
+    plain = as_text(var)
+    group = if_no_link(plain)
     alert("ميم لود | MeemLoad", "لم أجد رابطًا صحيحًا. انسخ رابط الفيديو وحاول مرة أخرى.\nNo valid link found. Copy the video link and try again.")
     add("exit")
-    add("conditional", GroupingIdentifier=none, WFControlFlowMode=2)
-    add("conditional", GroupingIdentifier=missing, WFControlFlowMode=2)
-    first = out(add("getitemfromlist", WFInput=attach({"Type": "Variable", "VariableName": "MeemLoadURL"}),
-                    WFItemSpecifier="First Item"), "Item from List")
-    plain = out(add("gettext", WFTextActionText=text(first)), "Text")
+    add("conditional", GroupingIdentifier=group, WFControlFlowMode=2)
     b64 = add("base64encode", WFInput=attach(plain), WFBase64LineBreakMode="None")
     menu = str(uuid.uuid4()).upper()
     items = {"فيديو | Video": "mp4", "صوت | Audio": "m4a"}
