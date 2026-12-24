@@ -5,10 +5,21 @@ import sys
 import uuid
 
 ACTIONS = []
-FMT = {
-    "mp4": '-f "b[ext=mp4]/b"',
-    "m4a": '-f "ba[ext=m4a]"',
-}
+FMT = {"mp4": "b[ext=mp4]/b", "m4a": "ba[ext=m4a]"}
+NOTE = "meemload.txt"
+
+# One line of Python, because a-Shell runs each line as its own command. It uses the
+# full path of the Shortcuts folder, the only place where "Get File" looks, and leaves
+# the last error in NOTE so that the shortcut can show it.
+PY_START = (
+    "import base64,os,yt_dlp;p=os.environ['SHORTCUTS'];f=os.path.join(p,'{name}');n=os.path.join(p,'{note}');"
+    "[os.remove(x) for x in (f,n) if os.path.exists(x)];"
+    "L=type('L',(),dict(debug=lambda s,m:print(m),warning=lambda s,m:print(m),"
+    "error=lambda s,m:(print(m),open(n,'w').write(m))))();"
+    "yt_dlp.YoutubeDL(dict(format='{fmt}',outtmpl=dict(default=f.replace(chr(37),chr(37)+chr(37))),noplaylist=True,"
+    "ignoreerrors=True,overwrites=True,noprogress=True,color='never',logger=L)).download([base64.b64decode('"
+)
+PY_END = "').decode()])"
 
 
 def add(name, **params):
@@ -47,18 +58,20 @@ def alert(title, message):
     add("alert", WFAlertActionTitle=title, WFAlertActionMessage=message, WFAlertActionCancelButtonShown=False)
 
 
+def get_file(name):
+    return out(add("AsheKube.app.a-Shell.GetFileIntent", ShowWhenRun=False, fileName=name,
+                   errorIfNotFound=False, copyFile=True), "File")
+
+
 def download(b64, ext):
     name = "meemload." + ext
     add("AsheKube.app.a-Shell.ExecuteCommandIntent", ShowWhenRun=False, keepGoing=True, openWindow="open", command=[text(
-        "rm -f meemload.mp4 meemload.m4a meemload.txt\n"
         "python3 -m pip install --upgrade --no-deps yt-dlp\n"
-        "python3 -c \"import base64;open('meemload.txt','w').write(base64.b64decode('", out(b64, "Base64 Encoded"),
-        "').decode())\"\n"
-        "python3 -m yt_dlp --no-playlist " + FMT[ext] + " -o " + name + " -a meemload.txt\n"
+        "python3 -c \"" + PY_START.format(name=name, note=NOTE, fmt=FMT[ext]), out(b64, "Base64 Encoded"), PY_END + "\"\n"
         "open shortcuts://")])
     add("waittoreturn")
     # copyFile: iOS 27.2 stops the shortcut without it (holzschu/a-shell issue 1138)
-    got = out(add("AsheKube.app.a-Shell.GetFileIntent", ShowWhenRun=False, fileName=name, errorIfNotFound=False, copyFile=True), "File")
+    got = get_file(name)
     group = condition(got, 100)
     if ext == "mp4":
         add("savetocameraroll", WFInput=attach(got))
@@ -68,7 +81,8 @@ def download(b64, ext):
         done = "تم حفظ الصوت | Audio saved"
     add("notification", WFNotificationActionTitle="MeemLoad", WFNotificationActionBody=done)
     add("conditional", GroupingIdentifier=group, WFControlFlowMode=1)
-    alert("ميم لود | MeemLoad", "لم يكتمل التحميل. افتح a-Shell لترى السبب.\nThe download did not finish. Open a-Shell to see why.")
+    reason = out(add("detect.text", WFInput=attach(get_file(NOTE))), "Text")
+    alert("ميم لود | MeemLoad", text("لم يكتمل التحميل | The download did not finish\n\n", reason))
     add("conditional", GroupingIdentifier=group, WFControlFlowMode=2)
 
 
