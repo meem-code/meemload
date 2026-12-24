@@ -6,66 +6,50 @@
 
 ## English
 
-MeemLoad is a simple web page that helps iPhone users save videos and audio. Paste a link, choose video or audio, and it gives you a ready command to run in the free a-Shell app. The download runs on your own device, and MeemLoad has no server that receives your links.
+MeemLoad is a free iPhone shortcut that saves videos to Photos from the share button. Downloads run on your own phone, inside the free a-Shell app. There is no MeemLoad server and no account.
 
-**Status:** early prototype. It has not been fully tested on iPhone yet.
+**Install it:** https://meem-code.github.io/meemload/
 
-**Open it:** https://meem-code.github.io/meemload/
-
-### Features
-
-- Works in Arabic and English, and picks the language from your phone.
-- Saves video or audio, with a choice of highest quality or a smaller file.
-- Illustrated one-time setup that hides once you finish.
-- Free and open source, with no account and no ads.
+**Status:** beta. Video saving has been confirmed on an iPhone with TikTok.
 
 ### Screenshots
 
 <table><tr>
-<td align="center" width="33%"><img src="images/setup-en.png" width="240" alt="One-time setup"><br>One-time setup</td>
-<td align="center" width="33%"><img src="images/download-en.png" width="240" alt="Get the download command"><br>Get the download command</td>
+<td align="center" width="33%"><img src="images/setup-en.png" width="240" alt="Install"><br>Install</td>
+<td align="center" width="33%"><img src="images/use-en.png" width="240" alt="Use"><br>Use</td>
 <td align="center" width="33%"><img src="images/contact-en.png" width="240" alt="Copyright and contact"><br>Copyright and contact</td>
 </tr></table>
 
+### Install
+
+1. Install [a-Shell](https://apps.apple.com/app/id1473805438) from the App Store. Open it once, then close it.
+2. Open [the MeemLoad page](https://meem-code.github.io/meemload/) in Safari and tap **Add MeemLoad**.
+3. Open the downloaded file and tap **Add Shortcut**.
+
+### Use
+
+1. Open a video in its app and tap **Share**.
+2. Choose **MeemLoad**. If it is not there, copy the link and run MeemLoad from the Shortcuts app.
+3. Choose **Video**. a-Shell opens for a moment, then the video is saved to Photos.
+
+The first run takes longer, because MeemLoad installs yt-dlp inside a-Shell.
+
+### Limits
+
+- **Audio:** saved to Files, and only for sites that offer a separate audio track.
+- **Large files:** may fail on iOS 27.2 because of [a known a-Shell issue](https://github.com/holzschu/a-shell/issues/1138).
+- **Private posts:** not supported.
+- **Other sites:** they depend on [what yt-dlp supports](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md), and support can break when a site changes.
+
 ### How it works
 
-1. You paste a link into the page.
-2. The page writes a yt-dlp command for it, inside your browser.
-3. a-Shell runs that command on your iPhone and saves the file there.
+The shortcut passes the link to a-Shell, which runs yt-dlp and saves the file in its Shortcuts folder. The shortcut then moves a copy to Photos. The link goes to the site that hosts the video, not to Meem Code. On every run, a-Shell also checks PyPI for a newer yt-dlp.
 
-The link goes to the site that hosts the video, not to Meem Code. The page itself is hosted on GitHub Pages and loads its font from Google Fonts.
+### Source
 
-### First-time setup
-
-1. Install [a-Shell](https://apps.apple.com/app/id1473805438) from the App Store.
-2. Open it and run:
-
-   ```
-   pip install --upgrade yt-dlp --no-deps
-   ```
-
-### Download something
-
-1. Paste the link into MeemLoad and choose the type and quality.
-2. Tap **Copy download command**.
-3. Paste the command into a-Shell and tap return.
-4. Find the file in the Files app, inside the a-Shell folder.
-
-### Troubleshooting
-
-- **Downloads stopped working:** run the setup command again to update yt-dlp.
-- **Low quality:** MeemLoad only picks files that already contain both picture and sound, so some sites offer lower quality.
-- **A post fails:** private posts and posts that need a sign-in are not supported.
-
-### Questions
-
-- **Is it an App Store app?** No, it is a web page. In Safari, tap Share, then **Add to Home Screen** to get an icon.
-- **Which sites work?** It depends on [the sites yt-dlp supports](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md). Support can break when a site changes.
-- **Does it work on Android?** Not currently. The steps are written for a-Shell on iPhone.
-
-### Run or edit it
-
-Everything is in `index.html`, with no build step. Open it in a browser. To use your own contact details, edit `OWNER` near the start of the script.
+- `index.html`: the website. Edit `OWNER` near the start of its script to use your own contact details.
+- `shortcut/build.py`: builds the unsigned shortcut with `python3 shortcut/build.py out.shortcut`.
+- `MeemLoad.shortcut`: the signed build that people install. iOS does not import unsigned shortcuts, so sign your own build with `shortcuts sign --mode anyone` on a Mac signed in to iCloud, or with a signing service.
 
 ### Responsible use
 
@@ -83,70 +67,44 @@ MeemLoad relies on [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [a-Shell](http
 
 ## العربية
 
-ميم لود صفحة بسيطة تساعد مستخدمي الآيفون على حفظ الفيديو والصوت. الصق الرابط واختر فيديو أو صوت، فتعطيك أمرًا جاهزًا تشغّله في تطبيق a-Shell المجاني. يتم التحميل على جهازك، وليس لميم لود خادم يستقبل روابطك.
+ميم لود اختصار مجاني للآيفون يحفظ الفيديو في الاستوديو من زر المشاركة. يتم التحميل على هاتفك داخل تطبيق a-Shell المجاني، بدون خادم لميم لود وبدون حساب.
 
-**الحالة:** نموذج أولي، ولم يُختبر بالكامل على الآيفون بعد.
+**للتثبيت:** https://meem-code.github.io/meemload/
 
-**افتح الأداة:** https://meem-code.github.io/meemload/
-
-### المميزات
-
-- تعمل بالعربية والإنجليزية، وتختار اللغة حسب هاتفك.
-- تحفظ الفيديو أو الصوت، بأعلى جودة أو بحجم أصغر.
-- خطوات تجهيز مصوّرة لمرة واحدة، وتختفي بعد الانتهاء.
-- مجانية ومفتوحة المصدر، بدون حساب وبدون إعلانات.
+**الحالة:** نسخة تجريبية. تأكدنا من حفظ الفيديو على آيفون من TikTok.
 
 ### صور من الأداة
 
 <table><tr>
-<td align="center" width="33%"><img src="images/setup-ar.png" width="240" alt="التجهيز لمرة واحدة"><br>التجهيز لمرة واحدة</td>
-<td align="center" width="33%"><img src="images/download-ar.png" width="240" alt="نسخ أمر التحميل"><br>نسخ أمر التحميل</td>
+<td align="center" width="33%"><img src="images/setup-ar.png" width="240" alt="التثبيت"><br>التثبيت</td>
+<td align="center" width="33%"><img src="images/use-ar.png" width="240" alt="الاستخدام"><br>الاستخدام</td>
 <td align="center" width="33%"><img src="images/contact-ar.png" width="240" alt="الحقوق والتواصل"><br>الحقوق والتواصل</td>
 </tr></table>
 
-### كيف تعمل؟
+### التثبيت
 
-1. تلصق الرابط في الصفحة.
-2. تكتب الصفحة أمر yt-dlp المناسب داخل متصفحك.
-3. يشغّل a-Shell الأمر على الآيفون ويحفظ الملف فيه.
+1. ثبّت [a-Shell](https://apps.apple.com/app/id1473805438) من App Store، ثم افتحه مرة واحدة وأغلقه.
+2. افتح [صفحة ميم لود](https://meem-code.github.io/meemload/) في Safari واضغط **إضافة ميم لود**.
+3. افتح الملف الذي نزل، ثم اضغط **إضافة الاختصار**.
 
-يذهب الرابط إلى الموقع الذي يستضيف الفيديو، لا إلى Meem Code. الصفحة نفسها مستضافة على GitHub Pages وتحمّل خطها من Google Fonts.
+### الاستخدام
 
-### التجهيز لأول مرة
+1. افتح الفيديو في تطبيقه واضغط **مشاركة**.
+2. اختر **MeemLoad**. إن لم يظهر، فانسخ الرابط وشغّل MeemLoad من تطبيق «الاختصارات».
+3. اختر **فيديو**. يُفتح a-Shell لحظات، ثم يُحفظ الفيديو في الاستوديو.
 
-1. ثبّت [a-Shell](https://apps.apple.com/app/id1473805438) من App Store.
-2. افتحه وشغّل أمر التجهيز:
+أول تشغيل يأخذ وقتًا أطول، لأن ميم لود يثبّت yt-dlp داخل a-Shell.
 
-</div>
+### الحدود الحالية
 
-```
-pip install --upgrade yt-dlp --no-deps
-```
+- **الصوت:** يُحفظ في الملفات، ويعمل فقط مع المواقع التي توفّر الصوت منفصلًا.
+- **الملفات الكبيرة:** قد تفشل على iOS 27.2 بسبب [عطل معروف في a-Shell](https://github.com/holzschu/a-shell/issues/1138).
+- **المنشورات الخاصة:** غير مدعومة.
+- **المواقع الأخرى:** تعتمد على [ما يدعمه yt-dlp](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)، وقد يتوقف موقع عن العمل إذا تغيّر.
 
-<div dir="rtl">
+### كيف يعمل؟
 
-### طريقة التحميل
-
-1. الصق الرابط في ميم لود، واختر النوع والجودة.
-2. اضغط **انسخ أمر التحميل**.
-3. الصق الأمر في a-Shell واضغط زر الإدخال.
-4. ستجد الملف في تطبيق الملفات، داخل مجلد a-Shell.
-
-### حل المشاكل
-
-- **توقف التحميل:** أعد تشغيل أمر التجهيز لتحديث yt-dlp.
-- **الجودة منخفضة:** تختار الأداة الملفات التي تجمع الصورة والصوت معًا، لذلك تكون الجودة أقل في بعض المواقع.
-- **منشور لا يعمل:** المنشورات الخاصة أو التي تتطلب تسجيل دخول غير مدعومة.
-
-### أسئلة شائعة
-
-- **هل هو تطبيق في App Store؟** لا، هو صفحة ويب. من Safari اضغط مشاركة، ثم **إضافة إلى الشاشة الرئيسية** لتظهر أيقونته.
-- **ما المواقع المدعومة؟** يعتمد ذلك على [المواقع التي يدعمها yt-dlp](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)، وقد يتوقف موقع عن العمل إذا تغيّر.
-- **هل يعمل على أندرويد؟** ليس حاليًا، فالخطوات مكتوبة لتطبيق a-Shell على الآيفون.
-
-### التشغيل والتعديل
-
-كل شيء في ملف `index.html`، فافتحه في المتصفح مباشرة. لوضع بيانات التواصل الخاصة بك، عدّل `OWNER` في بداية الكود.
+يمرّر الاختصار الرابط إلى a-Shell، فيشغّل yt-dlp ويحفظ الملف في مجلد الاختصارات، ثم ينقل الاختصار نسخة منه إلى الاستوديو. يذهب الرابط إلى الموقع الذي يستضيف الفيديو، لا إلى Meem Code. وفي كل تشغيل يتحقق a-Shell من وجود إصدار أحدث من yt-dlp في PyPI.
 
 ### الاستخدام المسؤول
 

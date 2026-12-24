@@ -11,7 +11,6 @@
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="ميم لود">
-<meta name="claude:search" content="Arabic and English phone tool with a language switch, an early prototype of a video and audio downloader helper for iPhone. A person pastes a link, picks video or audio and a quality, then copies a ready command to run in the a-Shell app. New users first see four illustrated one-time setup steps, which hide once done. Cobalt blue header, white card, pink button, and a round copyright icon that opens the owner's Facebook and WhatsApp contacts.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -40,9 +39,9 @@ h1 b{font-weight:700}h1 span{display:block;font-size:22px;font-weight:500}
 .top p{margin:0;font-size:17px}
 </style>
 <header class="top"><div class="in">
-<div class="bar"><small data-t="proto">نموذج أولي للتجربة</small><div class="acts"><button type="button" id="lang" lang="en">English</button><button id="rights" aria-label="حقوق النشر والتواصل" aria-haspopup="dialog">©</button></div></div>
+<div class="bar"><small data-t="proto">نسخة تجريبية</small><div class="acts"><button type="button" id="lang" lang="en">English</button><button id="rights" aria-label="حقوق النشر والتواصل" aria-haspopup="dialog">©</button></div></div>
 <div class="brand"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#11163a"/><g fill="none" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"><circle cx="318" cy="164" r="61" stroke="#fff"/><path d="M318 225h-56q-42 0-42 42v20" stroke="#fff"/><path d="M220 290v82M158 316l62 62 62-62" stroke="#ff8fc0"/><path d="M142 440h228" stroke="#ff8fc0" stroke-width="40"/></g></svg><h1><b data-t="name">ميم لود</b> <span id="alt" lang="en">MeemLoad</span></h1></div>
-<p data-t="tag">الصق الرابط، اختر النوع، والتحميل يتم على جهازك.</p>
+<p data-t="tag">احفظ الفيديو في الاستوديو من زر المشاركة.</p>
 </div></header>
 
 <style>
@@ -66,61 +65,56 @@ code{display:block;direction:ltr;text-align:left;background:var(--soft);border-r
 <main class="in">
 <style>
 h2{font-size:23px;line-height:1.3;margin:0 0 6px}
-#setup:not([hidden])~form{margin-top:24px}
-#setup>p{margin:0}
+.card{background:var(--card);border-radius:24px;padding:20px;margin-top:24px;box-shadow:0 10px 34px #11163a33}
+.card:first-of-type{margin-top:-72px}
+.card p{margin:0}
 .st{list-style:none;margin:8px 0 0;padding:0}
 .st li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;padding:18px 0;border-bottom:2px solid var(--soft)}
+.st li:last-child{border:0;padding-bottom:4px}
 .st svg{width:64px;height:64px;grid-row:span 2}
 .st h3{font-size:18px;line-height:1.4;margin:0}
-.st p{margin:0}
-.st .btn,.st button{grid-column:1/-1;margin-top:10px;background:var(--blue);color:#fff}
-.st details{grid-column:1/-1;font-size:15px}
-.st summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}
-#done{width:100%;margin-top:18px;background:var(--pink);color:#11163a;font-size:18px;min-height:56px}
-#help{margin-top:8px;text-decoration:underline;color:inherit}
+.st .btn{grid-column:1/-1;margin-top:12px;background:var(--blue);color:#fff;min-height:54px}
+.st .add{background:var(--pink);color:#11163a}
+#safari{background:var(--pink);color:#11163a;border-radius:14px;padding:12px 16px;margin:0 0 16px;font-weight:500}
 </style>
-<section class="card" id="setup" aria-labelledby="sh">
-<h2 id="sh" tabindex="-1" data-t="sh">جهّز هاتفك مرة واحدة فقط</h2>
-<p data-t="sp">ثبّت تطبيقًا مجانيًا والصق فيه سطرًا واحدًا. لن تكرر هذا مع كل فيديو.</p>
+<section class="card" aria-labelledby="ih">
+<p id="safari" data-t="saf" hidden>افتح هذه الصفحة في Safari لتتمكن من إضافة ميم لود. اضغط قائمة المتصفح، ثم «فتح في Safari».</p>
+<h2 id="ih" data-t="ih">ثبّته مرة واحدة</h2>
+<p data-t="ip">للآيفون، مجانًا وبدون حساب.</p>
 <ol class="st">
 <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="13" fill="#11163a"/><path d="M18 22l11 10-11 10M33 43h14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<h3 data-t="s1">1. ثبّت التطبيق</h3><p data-t="s1p">اضغط الزر، ثم اضغط «الحصول» في App Store.</p>
+<h3 data-t="s1">1. ثبّت a-Shell</h3><p data-t="s1p">تطبيق مجاني يعمل في الخلفية. ثبّته، ثم افتحه مرة واحدة وأغلقه.</p>
 <a class="btn" href="https://apps.apple.com/app/id1473805438" data-t="s1b">تثبيت a-Shell</a></li>
-<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="6" width="34" height="42" rx="7" fill="#2338e0"/><rect x="21" y="16" width="35" height="43" rx="7" fill="#ff8fc0"/><path d="M29 29h19M29 38h19M29 47h11" stroke="#11163a" stroke-width="4" stroke-linecap="round"/></svg>
-<h3 data-t="s2">2. انسخ سطر التجهيز</h3><p data-t="s2p">اضغط الزر فقط، ولا تحتاج إلى فهم السطر.</p>
-<button type="button" id="ci" aria-live="polite" data-t="s2b">نسخ السطر</button>
-<details id="line"><summary data-t="s2d">عرض السطر</summary><code id="ins">pip install --upgrade yt-dlp --no-deps</code></details></li>
-<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="3" width="36" height="58" rx="8" fill="#11163a"/><rect x="18" y="9" width="28" height="46" rx="3" fill="#fff"/><rect x="5" y="16" width="38" height="18" rx="7" fill="#ff8fc0"/><text x="24" y="29.500" text-anchor="middle" font-size="12" font-weight="700" fill="#11163a" data-t="pst">لصق</text><circle cx="38" cy="43" r="7" fill="#2338e0"/></svg>
-<h3 data-t="s3">3. الصقه في التطبيق</h3><p data-t="s3p">افتح a-Shell. ستظهر شاشة فيها كتابة، وهذا طبيعي. اضغط مطولًا على الشاشة، ثم «لصق»، ثم زر الإدخال في لوحة المفاتيح.</p></li>
-<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="3" width="36" height="58" rx="8" fill="#11163a"/><rect x="18" y="9" width="28" height="46" rx="3" fill="#fff"/><path d="M23 17h17M23 24h12" stroke="#8088b5" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="40" r="11" fill="#2338e0"/><path d="M27 40l4 4 7-8" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<h3 data-t="s4">4. انتظر حتى ينتهي</h3><p data-t="s4p">ستظهر كتابة بالإنجليزية. عندما تتوقف ويظهر سطر جديد فارغ، ارجع إلى هنا.</p></li>
-</ol>
-<button type="button" id="done" data-t="done">انتهيت، هاتفي جاهز</button>
-<a class="btn" id="help" hidden data-t="help">واجهت مشكلة؟ راسلني على واتساب</a>
-</section>
-<form class="card" id="f">
-<label class="t" for="u" data-t="lu">رابط الفيديو</label>
-<input id="u" type="url" inputmode="url" autocomplete="off" placeholder="https://">
-<fieldset><legend data-t="lk">النوع</legend><div class="seg">
-<label><input type="radio" name="k" value="v" id="kv" checked><span data-t="kv">فيديو</span></label>
-<label><input type="radio" name="k" value="a" id="ka"><span data-t="ka">صوت</span></label></div></fieldset>
-<fieldset id="qs"><legend data-t="lq">الجودة</legend><div class="seg">
-<label><input type="radio" name="q" value="max" id="q1" checked><span data-t="q1">الأعلى</span></label>
-<label><input type="radio" name="q" value="480" id="q2"><span data-t="q2">أصغر حجمًا</span></label></div></fieldset>
-<button id="go" data-t="go">انسخ أمر التحميل</button>
-<p id="msg" role="status"></p>
-<div id="out" hidden>
-<code id="cmd"></code>
-<ol><li data-t="o1">افتح a-Shell والصق الأمر، ثم اضغط إدخال.</li><li data-t="o2">بعد انتهاء التحميل، افتح تطبيق الملفات ثم مجلد a-Shell.</li><li data-t="o3">افتح الملف واضغط مشاركة، ثم احفظه في الصور.</li></ol>
-<a class="btn open" href="ashell:" data-t="op">افتح a-Shell</a>
-</div>
-</form>
-
-<button type="button" id="again" hidden data-t="again">توقف التحميل؟ أعد تجهيز الهاتف</button>
+<li><svg  aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#2338e0"/><g fill="none" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"><circle cx="318" cy="164" r="61" stroke="#fff"/><path d="M318 225h-56q-42 0-42 42v20" stroke="#fff"/><path d="M220 290v82M158 316l62 62 62-62" stroke="#ff8fc0"/><path d="M142 440h228" stroke="#ff8fc0" stroke-width="40"/></g></svg>
+<h3 data-t="s2">2. أضف ميم لود</h3><p data-t="s2p">اضغط الزر ثم «تنزيل». افتح الملف من زر التنزيلات في Safari، ثم اضغط «إضافة الاختصار».</p>
+<a class="btn add" id="add" href="MeemLoad.shortcut" data-t="s2b">إضافة ميم لود</a></li>
+</ol></section>
+<section class="card" aria-labelledby="uh">
+<h2 id="uh" data-t="uh">احفظ الفيديو في 3 لمسات</h2>
+<ol class="st">
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="3" width="36" height="58" rx="8" fill="#11163a"/><rect x="18" y="9" width="28" height="46" rx="3" fill="#fff"/><path d="M22 32v11h20V32M32 38V18M25 24l7-7 7 7" fill="none" stroke="#2338e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3 data-t="u1">1. اضغط مشاركة</h3><p data-t="u1p">افتح الفيديو في تطبيقه، ثم اضغط زر المشاركة.</p></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="3" width="36" height="58" rx="8" fill="#11163a"/><rect x="18" y="9" width="28" height="46" rx="3" fill="#fff"/><rect x="6" y="24" width="52" height="19" rx="7" fill="#ff8fc0"/><circle cx="16" cy="33.500" r="5.500" fill="#2338e0"/><path d="M27 33.500h23" stroke="#11163a" stroke-width="4" stroke-linecap="round"/></svg>
+<h3 data-t="u2">2. اختر MeemLoad</h3><p data-t="u2p">إن لم يظهر، فاضغط «المزيد» أو «خيارات» في قائمة المشاركة.</p></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="3" width="36" height="58" rx="8" fill="#11163a"/><rect x="18" y="9" width="28" height="46" rx="3" fill="#fff"/><rect x="21" y="16" width="22" height="24" rx="4" fill="#ff8fc0"/><path d="M21 37l7-9 6 6 4-4 5 6v1q0 3-3 3H24q-3 0-3-3z" fill="#2338e0"/><circle cx="46" cy="46" r="10" fill="#0b6b3a"/><path d="M41.500 46l3.500 3.500 6-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3 data-t="u3">3. اختر فيديو</h3><p data-t="u3p">يُفتح a-Shell لحظات، ثم يُحفظ الفيديو في الاستوديو.</p></li>
+</ol></section>
 <style>
-#again{width:100%;margin-top:18px;background:none;color:inherit;text-decoration:underline;font-weight:500}
+.qa{margin:30px 0 24px}
+.qa details{border-bottom:2px solid var(--soft)}
+.qa summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:500}
+.qa p{margin:0 0 16px}
+#help{margin-top:18px;background:var(--soft);color:inherit}
 .note{border-top:2px solid var(--soft);padding:18px 0 34px;margin:24px 0 0;font-size:15px}
 </style>
+<section class="qa"><h2 data-t="qh">أسئلة شائعة</h2>
+<details><summary data-t="q1">لا أجد MeemLoad في قائمة المشاركة</summary><p data-t="q1a">انسخ رابط الفيديو، ثم افتح تطبيق «الاختصارات» وشغّل MeemLoad.</p></details>
+<details><summary data-t="q2">أول مرة تأخرت، هل هذا طبيعي؟</summary><p data-t="q2a">نعم. يجهّز ميم لود نفسه في أول تشغيل. وافق على الأذونات التي تظهر، ومنها الوصول إلى الصور.</p></details>
+<details><summary data-t="q3">ما المواقع التي يعمل معها؟</summary><p data-t="q3a">جرّبناه مع TikTok. قد يعمل مع مواقع أخرى، لكن المنشورات الخاصة غير مدعومة.</p></details>
+<details><summary data-t="q4">هل يحفظ الصوت فقط؟</summary><p data-t="q4a">اختر «صوت» ليُحفظ في الملفات. لا يعمل هذا الخيار مع كل المواقع بعد.</p></details>
+<details><summary data-t="q5">ظهرت رسالة «لم يكتمل التحميل»</summary><p data-t="q5a">اقرأ السبب في الرسالة، ثم جرّب فيديو عامًا وقصيرًا. قد تفشل الملفات الكبيرة على بعض إصدارات iOS.</p></details>
+<a class="btn" id="help" data-t="help">واجهت مشكلة؟ راسلني على واتساب</a>
+</section>
 <p class="note" data-t="note">حمّل فقط ما تملكه أو لديك إذن بحفظه. يبقى المحتوى ملكًا لأصحابه.</p>
 </main>
 
@@ -149,48 +143,47 @@ dialog .btn,dialog button{width:100%;margin-top:10px}
 // بيانات المالك: عدّل هذه القيم فقط. رقم واتساب دولي بالأرقام فقط، مثل 964...
 const OWNER={name:'Meem Code',facebook:'https://www.facebook.com/meem.code/',whatsapp:'9647818944664'};
 
-const $=i=>document.getElementById(i),pick=n=>document.querySelector(`[name=${n}]:checked`).value;
+const $=i=>document.getElementById(i);
 const EN={
- "proto": "Early prototype, for testing",
+ "proto": "Beta",
  "name": "MeemLoad",
- "tag": "Paste a link, pick a type, and download right on your device.",
- "sh": "Set up your phone, just once",
- "sp": "Install a free app and paste one line into it. You won’t repeat this for every video.",
- "s1": "1. Install the app",
- "s1p": "Tap the button, then tap Get in the App Store.",
+ "tag": "Save videos to Photos, right from the share button.",
+ "saf": "Open this page in Safari to add MeemLoad. Tap the browser menu, then Open in Safari.",
+ "ih": "Set it up once",
+ "ip": "For iPhone, free, with no account.",
+ "s1": "1. Install a-Shell",
+ "s1p": "A free app that does the work in the background. Install it, then open it once and close it.",
  "s1b": "Install a-Shell",
- "s2": "2. Copy the setup line",
- "s2p": "Just tap the button. You don’t need to understand the line.",
- "s2b": "Copy the line",
- "s2d": "Show the line",
- "s3": "3. Paste it into the app",
- "s3p": "Open a-Shell. You’ll see a screen of text, which is normal. Press and hold the screen, tap Paste, then tap return on the keyboard.",
- "pst": "Paste",
- "s4": "4. Wait until it finishes",
- "s4p": "Some text will scroll by. When it stops and a new empty line appears, come back here.",
- "done": "Done, my phone is ready",
+ "s2": "2. Add MeemLoad",
+ "s2p": "Tap the button, then Download. Open the file from Safari’s downloads button, then tap Add Shortcut.",
+ "s2b": "Add MeemLoad",
+ "uh": "Save a video in 3 taps",
+ "u1": "1. Tap Share",
+ "u1p": "Open the video in its app, then tap the share button.",
+ "u2": "2. Choose MeemLoad",
+ "u2p": "If you don’t see it, tap More or Options in the share menu.",
+ "u3": "3. Choose Video",
+ "u3p": "a-Shell opens for a moment, then the video is saved to Photos.",
+ "qh": "Common questions",
+ "q1": "MeemLoad isn’t in my share menu",
+ "q1a": "Copy the video link, then open the Shortcuts app and run MeemLoad.",
+ "q2": "The first time was slow. Is that normal?",
+ "q2a": "Yes. MeemLoad sets itself up on the first run. Allow the permissions it asks for, including access to Photos.",
+ "q3": "Which sites does it work with?",
+ "q3a": "We have tested it with TikTok. Other sites may work, but private posts are not supported.",
+ "q4": "Can it save audio only?",
+ "q4a": "Choose Audio to save it to Files. This option doesn’t work with every site yet.",
+ "q5": "I got “The download did not finish”",
+ "q5a": "Read the reason in the message, then try a short public video. Large files can fail on some iOS versions.",
  "help": "Having trouble? Message me on WhatsApp",
- "lu": "Video link",
- "lk": "Type",
- "kv": "Video",
- "ka": "Audio",
- "lq": "Quality",
- "q1": "Highest",
- "q2": "Smaller file",
- "go": "Copy download command",
- "o1": "Open a-Shell, paste the command, then tap return.",
- "o2": "When the download ends, open the Files app, then the a-Shell folder.",
- "o3": "Open the file, tap Share, then save it to Photos.",
- "op": "Open a-Shell",
- "again": "Downloads stopped working? Run setup again",
  "note": "Only download what you own or have permission to save. Content remains the property of its owners.",
  "rp": "Open source under the MIT License. For programming services, contact me:",
  "x": "Close",
  "src": "Code on GitHub"
 };
 const SAY={
-ar:{title:'ميم لود | MeemLoad',alt:'MeemLoad',other:'English',rights:'حقوق النشر والتواصل',fb:'صفحة فيسبوك',wa:'واتساب: ',order:'مرحبًا، أريد طلب خدمة برمجة',trouble:'مرحبًا، واجهت مشكلة في تجهيز الهاتف',bad:'الصق رابطًا صحيحًا يبدأ بـ https',ok:'تم نسخ الأمر.',no:'تعذّر النسخ التلقائي. اضغط مطولًا على الأمر وانسخه.',ok2:'تم النسخ ✓',no2:'اضغط مطولًا على السطر وانسخه'},
-en:{title:'MeemLoad | ميم لود',alt:'ميم لود',other:'العربية',rights:'Copyright and contact',fb:'Facebook page',wa:'WhatsApp: ',order:'Hello, I would like to request a programming service',trouble:'Hello, I had a problem setting up my phone',bad:'Paste a valid link that starts with https',ok:'Command copied.',no:'Automatic copy failed. Press and hold the command to copy it.',ok2:'Copied ✓',no2:'Press and hold the line to copy it'}};
+ar:{title:'ميم لود | MeemLoad',alt:'MeemLoad',other:'English',rights:'حقوق النشر والتواصل',fb:'صفحة فيسبوك',wa:'واتساب: ',order:'مرحبًا، أريد طلب خدمة برمجة',trouble:'مرحبًا، واجهت مشكلة في ميم لود'},
+en:{title:'MeemLoad | ميم لود',alt:'ميم لود',other:'العربية',rights:'Copyright and contact',fb:'Facebook page',wa:'WhatsApp: ',order:'Hello, I would like to request a programming service',trouble:'Hello, I had a problem with MeemLoad'}};
 const AR={},nodes=[...document.querySelectorAll('[data-t]')];
 nodes.forEach(e=>AR[e.dataset.t]=e.textContent);
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
@@ -199,11 +192,10 @@ const wa=t=>'https://wa.me/'+OWNER.whatsapp+'?text='+encodeURIComponent(t);
 $('own').textContent='© 2026 '+OWNER.name;
 $('fb').href=OWNER.facebook;
 for(const i of['fb','wa','help']){$(i).target='_blank';$(i).rel='noopener'}
-$('help').hidden=false;
 const setLang=l=>{lang=l;say=SAY[l];const d=document.documentElement,o=l==='ar'?'en':'ar';d.lang=l;d.dir=l==='ar'?'rtl':'ltr';document.title=say.title;
 nodes.forEach(e=>e.textContent=(l==='ar'?AR:EN)[e.dataset.t]);
 $('alt').textContent=say.alt;$('alt').lang=o;$('lang').textContent=say.other;$('lang').lang=o;$('rights').setAttribute('aria-label',say.rights);
-$('fb').textContent=say.fb;$('wa').textContent=say.wa+OWNER.whatsapp;$('wa').href=wa(say.order);$('help').href=wa(say.trouble);$('msg').textContent=''};
+$('fb').textContent=say.fb;$('wa').textContent=say.wa+OWNER.whatsapp;$('wa').href=wa(say.order);$('help').href=wa(say.trouble)};
 const saved=store('lang');
 setLang(saved==='ar'||saved==='en'?saved:/^ar/i.test(navigator.language)?'ar':'en');
 $('lang').onclick=()=>{setLang(lang==='ar'?'en':'ar');store('lang',lang)};
@@ -211,25 +203,8 @@ $('rights').onclick=()=>$('d').showModal();
 $('x').onclick=()=>$('d').close();
 $('d').onclick=e=>{if(e.target===$('d'))$('d').close()};
 
-const clean=t=>{const m=t.match(/https?:\/\/\S+/i);if(!m)return null;try{const u=new URL(m[0]);return u.hostname.includes('.')?u.href.replace(/'/g,'%27'):null}catch{return null}};
-const build=(u,k,q)=>"yt-dlp --no-playlist "+(k==='a'?'-f "ba[ext=m4a]/ba/b"':q==='480'?'-S "res:480" -f "b"':'-f "b[ext=mp4]/b"')+" -o \"%(id)s.%(ext)s\" '"+u+"'";
-const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);$('msg').textContent=ok;return true}catch{$('msg').textContent=say.no;return false}};
-const ui=()=>{$('qs').hidden=pick('k')==='a';$('out').hidden=true;$('msg').textContent=''};
-$('f').oninput=ui;
-$('f').onsubmit=e=>{e.preventDefault();const u=clean($('u').value);if(!u){$('out').hidden=true;$('msg').textContent=say.bad;$('u').focus();return}
-$('cmd').textContent=build(u,pick('k'),pick('q'));$('out').hidden=false;copy($('cmd').textContent,say.ok)};
-$('f').noValidate=true;
-$('ci').onclick=async()=>{if(await copy($('ins').textContent,''))$('ci').textContent=say.ok2;else{$('ci').textContent=say.no2;$('line').open=true}$('msg').textContent=''};
-const setup=ready=>{$('setup').hidden=ready;$('again').hidden=!ready};
-const save=v=>store('ready',v);
-setup(store('ready')==='1');
-$('done').onclick=()=>{setup(true);save('1');scrollTo(0,0);$('u').focus()};
-$('again').onclick=()=>{setup(false);save('0');$('ci').textContent=(lang==='ar'?AR:EN).s2b;scrollTo(0,0);$('sh').focus()};
-
-const h=window.claude?.hot;
-h?.snapshot(()=>({u:$('u').value,k:pick('k'),q:pick('q')}));
-const start=s=>{if(s?.u)$('u').value=s.u;for(const n of['k','q'])if(s?.[n])document.querySelector(`[name=${n}][value="${s[n]}"]`).checked=true;ui()};
-h?.ready?h.ready(start):start(h?.data);
+// Browsers inside other apps cannot save the shortcut file.
+$('safari').hidden=!/FBAN|FBAV|Instagram|TikTok|musical_ly|BytedanceWebview|Snapchat|Line\//i.test(navigator.userAgent);
 }
 </script>
 </body>
