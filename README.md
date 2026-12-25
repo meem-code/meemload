@@ -10,7 +10,7 @@ MeemLoad is a free iPhone shortcut that saves videos to Photos and audio to File
 
 **Install it:** https://meem-code.github.io/meemload/
 
-**Status:** beta, version 1.4. Video and audio have been confirmed with TikTok. The version for older iPhones has not been confirmed on every iOS release.
+**Status:** beta, version 1.4. Video has been confirmed with TikTok and Instagram, and audio with TikTok. The version for older iPhones has not been confirmed on every iOS release.
 
 ### Screenshots
 
@@ -32,7 +32,7 @@ To check your version, open Settings, General, then About. If you have an earlie
 
 ### Use
 
-1. Copy the video link. In TikTok: **Share**, then **Copy link**.
+1. Copy the video link. In TikTok or Instagram: **Share**, then **Copy link**.
 2. Run **MeemLoad** from Control Center or the Shortcuts app. You can also choose it from the iPhone share menu.
 3. Choose **Video** or **Audio**.
 
@@ -79,7 +79,7 @@ MeemLoad relies on [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [a-Shell](http
 
 **للتثبيت:** https://meem-code.github.io/meemload/
 
-**الحالة:** نسخة تجريبية، الإصدار 1.4. تأكدنا من الفيديو والصوت مع TikTok. نسخة الهواتف الأقدم لم تُجرّب على كل إصدارات iOS.
+**الحالة:** نسخة تجريبية، الإصدار 1.4. تأكدنا من الفيديو مع TikTok وInstagram، ومن الصوت مع TikTok. نسخة الهواتف الأقدم لم تُجرّب على كل إصدارات iOS.
 
 ### صور من الأداة
 
@@ -101,7 +101,7 @@ MeemLoad relies on [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [a-Shell](http
 
 ### الاستخدام
 
-1. انسخ رابط الفيديو. في TikTok: **مشاركة**، ثم **نسخ الرابط**.
+1. انسخ رابط الفيديو. في TikTok أو Instagram: **مشاركة**، ثم **نسخ الرابط**.
 2. شغّل **MeemLoad** من مركز التحكم أو من تطبيق «الاختصارات». ويمكنك أيضًا اختياره من قائمة المشاركة في الآيفون.
 3. اختر **فيديو** أو **صوت**.
 
