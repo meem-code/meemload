@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("com.chaquo.python")
@@ -10,10 +12,21 @@ android {
         applicationId = "io.github.meemcode.meemload"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "0.3"
         // Phones only. Add -Pemulator to build for an x86_64 emulator as well.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") + (if (project.hasProperty("emulator")) listOf("x86_64") else listOf()) }
+    }
+    // Set MEEMLOAD_KEYSTORE to a properties file with storeFile, keyAlias and password. Never commit it.
+    val signing = System.getenv("MEEMLOAD_KEYSTORE")?.let { path -> Properties().apply { file(path).inputStream().use { load(it) } } }
+    if (signing != null) {
+        signingConfigs.create("release") {
+            storeFile = file(signing.getProperty("storeFile"))
+            keyAlias = signing.getProperty("keyAlias")
+            storePassword = signing.getProperty("password")
+            keyPassword = signing.getProperty("password")
+        }
+        buildTypes.getByName("release").signingConfig = signingConfigs.getByName("release")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

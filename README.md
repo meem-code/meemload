@@ -10,6 +10,8 @@ MeemLoad is a free iPhone shortcut that saves videos to Photos and audio to File
 
 **Install it:** https://meem-code.github.io/meemload/
 
+**On Android?** Get the app (beta 0.3) at https://meem-code.github.io/meemload/android/. Its code and build steps are in [`android/`](android).
+
 **Status:** beta, version 1.4. Video has been confirmed with TikTok and Instagram, and audio with TikTok. The version for older iPhones has not been confirmed on every iOS release.
 
 ### Screenshots
@@ -78,6 +80,8 @@ MeemLoad relies on [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [a-Shell](http
 ميم لود اختصار مجاني للآيفون يحفظ الفيديو في الاستوديو والصوت في الملفات. انسخ الرابط، وشغّل ميم لود، ثم اختر. يتم التحميل على هاتفك داخل تطبيق a-Shell المجاني، بدون خادم لميم لود وبدون حساب.
 
 **للتثبيت:** https://meem-code.github.io/meemload/
+
+**هاتفك أندرويد؟** حمّل التطبيق (نسخة تجريبية 0.3) من https://meem-code.github.io/meemload/android/. الكود وخطوات البناء في مجلد [`android/`](android).
 
 **الحالة:** نسخة تجريبية، الإصدار 1.4. تأكدنا من الفيديو مع TikTok وInstagram، ومن الصوت مع TikTok. نسخة الهواتف الأقدم لم تُجرّب على كل إصدارات iOS.
 

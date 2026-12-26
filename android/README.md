@@ -1,6 +1,8 @@
 # ميم لود لأندرويد | MeemLoad for Android
 
-نسخة تجريبية 0.2. تعمل على أندرويد 7 أو أحدث. | Beta 0.2, for Android 7 or later.
+نسخة تجريبية 0.3. تعمل على أندرويد 7 أو أحدث. | Beta 0.3, for Android 7 or later.
+
+**التحميل | Download:** https://meem-code.github.io/meemload/android/
 
 ## الاستخدام | Use
 
@@ -22,6 +24,8 @@ cd android
 gradle assembleDebug              # phones
 gradle assembleDebug -Pemulator   # adds x86_64 for the emulator
 ```
+
+The published `MeemLoad.apk` is a release build signed by Meem Code. To sign your own, set `MEEMLOAD_KEYSTORE` to a properties file with `storeFile`, `keyAlias` and `password`, then run `gradle assembleRelease`. Never commit the key.
 
 The app downloads with [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense), run by [Chaquopy](https://chaquo.com/chaquopy/) (MIT). It checks PyPI for a newer yt-dlp once a day and verifies its checksum.
 
