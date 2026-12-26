@@ -27,6 +27,8 @@
     <string name="faster_text">From any video, tap Share, then choose MeemLoad.</string>
     <string name="note">Only download what you own or have permission to save.</string>
     <string name="beta">Beta</string>
+    <string name="made_by">Designed and built by\n\u200E© 2026 %1$s</string>
+    <string name="order_button">Request a programming service on WhatsApp</string>
     <string name="rights">Copyright and contact</string>
     <string name="facebook">Facebook page</string>
     <string name="whatsapp">WhatsApp: %1$s</string>

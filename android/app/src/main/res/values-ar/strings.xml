@@ -27,6 +27,8 @@
     <string name="faster_text">من أي فيديو، اضغط مشاركة ثم اختر ميم لود.</string>
     <string name="note">حمّل فقط ما تملكه أو لديك إذن بحفظه.</string>
     <string name="beta">نسخة تجريبية</string>
+    <string name="made_by">تصميم وبرمجة\n\u200E© 2026 %1$s</string>
+    <string name="order_button">اطلب خدمة برمجة عبر واتساب</string>
     <string name="rights">حقوق النشر والتواصل</string>
     <string name="facebook">صفحة فيسبوك</string>
     <string name="whatsapp">واتساب: %1$s</string>

@@ -1,6 +1,6 @@
 # ميم لود لأندرويد | MeemLoad for Android
 
-نسخة تجريبية 0.1. تعمل على أندرويد 7 أو أحدث. | Beta 0.1, for Android 7 or later.
+نسخة تجريبية 0.2. تعمل على أندرويد 7 أو أحدث. | Beta 0.2, for Android 7 or later.
 
 ## الاستخدام | Use
 

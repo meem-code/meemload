@@ -13,7 +13,7 @@ import android.widget.TextView;
 
 public class MainActivity extends BaseActivity {
     // Owner details: change only these.
-    private static final String OWNER = "Meem Code", FACEBOOK = "https://www.facebook.com/meem.code/", WHATSAPP = "9647818944664",
+    static final String OWNER = "Meem Code", FACEBOOK = "https://www.facebook.com/meem.code/", WHATSAPP = "9647818944664",
             CODE = "https://github.com/meem-code/meemload";
 
     private EditText link;
@@ -41,6 +41,9 @@ public class MainActivity extends BaseActivity {
         findViewById(R.id.paste).setOnClickListener(v -> paste());
         go.setOnClickListener(v -> start());
         findViewById(R.id.rights).setOnClickListener(v -> about());
+        ((TextView) findViewById(R.id.owner)).setText(getString(R.string.made_by, OWNER));
+        findViewById(R.id.facebook).setOnClickListener(v -> open(FACEBOOK));
+        findViewById(R.id.whatsapp).setOnClickListener(v -> open(whatsapp()));
         findViewById(R.id.language).setOnClickListener(v -> {
             getSharedPreferences("settings", MODE_PRIVATE).edit().putString("language", App.language(this).equals("ar") ? "en" : "ar").apply();
             recreate();
@@ -94,9 +97,11 @@ public class MainActivity extends BaseActivity {
         if (s == DownloadService.FAILED) status.setText(getString(R.string.failed) + "\n" + DownloadService.error);
     }
 
+    private String whatsapp() { return "https://wa.me/" + WHATSAPP + "?text=" + android.net.Uri.encode(getString(R.string.order)); }
+
     private void about() {
         String[] items = {getString(R.string.facebook), getString(R.string.whatsapp, WHATSAPP), getString(R.string.code)};
-        String[] urls = {FACEBOOK, "https://wa.me/" + WHATSAPP + "?text=" + android.net.Uri.encode(getString(R.string.order)), CODE};
+        String[] urls = {FACEBOOK, whatsapp(), CODE};
         String version = "";
         try { version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
         new AlertDialog.Builder(this).setTitle("\u200E© 2026 " + OWNER + " · " + version).setItems(items, (d, i) -> open(urls[i])).setPositiveButton(R.string.close, null).show();

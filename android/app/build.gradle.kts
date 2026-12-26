@@ -10,8 +10,8 @@ android {
         applicationId = "io.github.meemcode.meemload"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "0.2"
         // Phones only. Add -Pemulator to build for an x86_64 emulator as well.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") + (if (project.hasProperty("emulator")) listOf("x86_64") else listOf()) }
     }

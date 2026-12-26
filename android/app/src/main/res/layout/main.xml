@@ -36,5 +36,9 @@
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:text="@string/faster" android:textColor="#fff" android:textSize="21sp" android:textStyle="bold"/>
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/faster_text" android:textColor="#fff" android:textSize="17sp"/>
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:text="@string/note" android:textColor="#dfe4ff" android:textSize="15sp"/>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="24dp" android:background="#55ffffff"/>
+    <TextView android:id="@+id/owner" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:gravity="center" android:lineSpacingMultiplier="1.1" android:textColor="#fff" android:textSize="19sp" android:textStyle="bold"/>
+    <Button android:id="@+id/whatsapp" style="@style/Pill" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="54dp" android:layout_marginTop="10dp" android:text="@string/order_button" android:textSize="17sp"/>
+    <Button android:id="@+id/facebook" style="@style/Pill" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="54dp" android:layout_marginTop="10dp" android:background="@drawable/soft_button" android:text="@string/facebook" android:textSize="17sp"/>
 </LinearLayout>
 </ScrollView>

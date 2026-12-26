@@ -18,6 +18,7 @@ public class ShareActivity extends BaseActivity {
         setContentView(R.layout.share);
         getWindow().setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
         getWindow().setGravity(Gravity.BOTTOM);
+        ((android.widget.TextView) findViewById(R.id.owner)).setText("\u200E© 2026 " + MainActivity.OWNER);
         findViewById(R.id.video).setOnClickListener(v -> start(false));
         findViewById(R.id.audio).setOnClickListener(v -> start(true));
     }
